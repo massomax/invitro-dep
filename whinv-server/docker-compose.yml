@@ -1,0 +1,42 @@
+version: "3.8"
+
+services:
+  mongo:
+    image: mongo:6
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-root}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-example}
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "27017:27017"
+    healthcheck:
+      test: ["CMD", "mongo", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    restart: always
+    depends_on:
+      mongo:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      # Пример: mongodb://root:example@mongo:27017/whinv?authSource=admin
+      MONGO_URI: ${MONGO_URI}
+      PORT: ${PORT:-5000}
+      BOT_TOKEN: ${BOT_TOKEN}
+      WEBAPP_URL: ${WEBAPP_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      IMGUR_CLIENT_ID: ${IMGUR_CLIENT_ID}
+      # IMGUR_CLIENT_SECRET: ${IMGUR_CLIENT_SECRET}  # опционально, если нужен
+    ports:
+      - "5000:5000"
+    command: node server.js
+
+volumes:
+  mongo-data:

@@ -1,0 +1,43 @@
+{
+  "name": "skladov",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "build:docker": "docker build --build-arg VITE_API_BASE_URL=${VITE_API_BASE_URL} -t ${IMAGE_NAME:-wh-client:latest} .",
+    "run:docker": "docker run -d --name wh-client -p 80:80 ${IMAGE_NAME:-wh-client:latest}",
+    "compose:up": "docker compose up -d --build",
+    "compose:down": "docker compose down"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "4.0.14",
+    "@tailwindcss/vite": "4.0.14",
+    "@types/lodash.debounce": "4.0.9",
+    "autoprefixer": "10.4.21",
+    "axios": "1.8.3",
+    "lodash.debounce": "4.0.8",
+    "postcss": "8.5.3",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "react-router-dom": "7.4.0",
+    "tailwindcss": "4.0.14",
+    "toast": "0.5.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.21.0",
+    "@types/react": "19.0.10",
+    "@types/react-dom": "19.0.4",
+    "@vitejs/plugin-react": "4.3.4",
+    "eslint": "9.21.0",
+    "eslint-plugin-react-hooks": "5.1.0",
+    "eslint-plugin-react-refresh": "0.4.19",
+    "globals": "15.15.0",
+    "typescript": "5.7.2",
+    "typescript-eslint": "8.24.1",
+    "vite": "6.2.0"
+  }
+}

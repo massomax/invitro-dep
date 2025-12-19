@@ -1,0 +1,195 @@
+:root {
+  --bg-color: var(--tg-theme-bg-color, #ffffff);
+  --text-color: var(--tg-theme-text-color, #000000);
+  --hint-color: var(--tg-theme-hint-color, #a8a8a8);
+  --link-color: var(--tg-theme-link-color, #3c7be6);
+  --button-color: var(--tg-theme-button-color, #2e7d32);
+  --button-text-color: var(--tg-theme-button-text-color, #ffffff);
+  --secondary-bg-color: var(--tg-theme-secondary-bg-color, #f9f9f9);
+  --header-bg-color: var(--tg-theme-header-bg-color, #ffffff);
+  --bottom-bar-bg-color: var(--tg-theme-bottom-bar-bg-color, #ffffff);
+  --accent-text-color: var(--tg-theme-accent-text-color, #3c7be6);
+  --section-bg-color: var(--tg-theme-section-bg-color, #ffffff);
+  --section-header-text-color: var(--tg-theme-section-header-text-color, #000000);
+  --section-separator-color: var(--tg-theme-section-separator-color, #e0e0e0);
+  --subtitle-text-color: var(--tg-theme-subtitle-text-color, #666666);
+  --destructive-text-color: var(--tg-theme-destructive-text-color, #ff3b30);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.app-container {
+  padding: 16px;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--header-bg-color);
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--section-separator-color);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.header-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.back-button {
+  background: none;
+  color: var(--link-color);
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+}
+
+/* BUTTONS */
+.button-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.button {
+  background: var(--button-color);
+  color: var(--button-text-color);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: opacity 0.2s ease;
+}
+
+.button:hover {
+  opacity: 0.9;
+}
+
+.button-destructive {
+  background-color: transparent;
+  color: var(--destructive-text-color);
+  border: 1px solid var(--destructive-text-color);
+}
+
+/* CARDS */
+.card {
+  background-color: var(--secondary-bg-color);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.card-subtitle {
+  font-size: 14px;
+  color: var(--subtitle-text-color);
+  margin-bottom: 4px;
+}
+
+/* FORMS */
+.input, .select {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px;
+  border: 1px solid var(--section-separator-color);
+  border-radius: 4px;
+  background-color: var(--section-bg-color);
+  color: var(--text-color);
+  font-size: 14px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.input-error {
+  border: 1px solid var(--destructive-text-color) !important;
+}
+
+.error-text {
+  color: var(--destructive-text-color);
+  background-color: #ffe5e5;
+  padding: 8px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+/* SPINNER */
+.spinner {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--section-separator-color);
+  border-radius: 50%;
+  border-top-color: var(--button-color);
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* CENTERED */
+.centered {
+  text-align: center;
+  padding: 16px;
+}
+
+.centered.hint {
+  color: var(--hint-color);
+}
+
+/* ADAPTIVE / RESPONSIVE СТИЛИ */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 12px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .card-title {
+    font-size: 16px;
+  }
+
+  .card-subtitle {
+    font-size: 13px;
+  }
+
+  .header-title {
+    font-size: 16px;
+  }
+
+  .button {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+  }
+
+  .input, .select {
+    font-size: 15px;
+    padding: 10px;
+  }
+}

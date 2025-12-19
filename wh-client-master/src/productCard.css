@@ -1,0 +1,145 @@
+/*
+  productCard.css
+  Стили для карточки продукта: 
+  фото слева, три ряда (top/middle/bottom) справа
+*/
+
+/* Контейнер карточки с фото и деталями продукта */
+.product-card-container {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: flex-start;
+    /* Позволяем содержимому сжиматься, чтобы избежать горизонтального скролла */
+    min-width: 0;
+  }
+  
+  /* Контейнер для увеличенного изображения продукта */
+  .product-image-container {
+    flex-shrink: 0;
+  }
+  
+  /* Увеличенное изображение продукта */
+  .product-thumb-large {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  
+  /* Контейнер с деталями продукта (три ряда) */
+  .product-details {
+    flex: 1;       /* Чтобы блок занимал всё доступное пространство */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;  /* Аналогично, не даём блоку расширяться вне экрана */
+  }
+  
+  /* Верхний ряд: Название продукта и остаток */
+  .product-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: bold;
+    min-width: 0;
+  }
+  
+  /* Средний ряд: Элементы управления количеством и кнопка "Списать" */
+  .product-middle-row {
+    display: flex;
+    /* Разрешаем перенос элементов, чтобы не вылезать за экран */
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  
+  /* Нижний ряд: Слайдер выбора количества */
+  .product-bottom-row {
+    margin-top: 4px;
+  }
+  
+  /* Элементы управления (кнопки, инпут, слайдер) */
+  .product-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  
+  .circle-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    border-radius: 50%;
+    border: 1px solid var(--section-separator-color);
+    background: transparent;
+    color: var(--text-color);
+    cursor: pointer;
+  }
+  
+  .small-input {
+    width: 50px;
+    height: 32px;
+    text-align: center;
+    font-size: 14px;
+    padding: 4px 6px;
+    border: 1px solid var(--section-separator-color);
+    border-radius: 4px;
+  }
+  
+  .compact-action {
+    font-size: 13px;
+    white-space: nowrap; /* При необходимости можно убрать, если нужно перенести текст */
+    padding: 6px 12px;
+  }
+  
+  .long-slider {
+    width: 100%;
+    margin-top: 8px;
+  }
+  
+  /* Адаптивные стили для мобильных устройств */
+  @media (max-width: 768px) {
+    .product-card-container {
+      gap: 8px; /* Уменьшаем отступ между фото и блоком с деталями */
+    }
+  
+    .product-thumb-large {
+      width: 100px;
+      height: 100px;
+    }
+  
+    .product-top-row {
+      font-size: 14px; /* Чуть меньше шрифт для компактности */
+    }
+  
+    /* 
+      Разрешаем перенос элементов, чтобы 
+      кнопка списания не выталкивала блок за экран.
+    */
+    .product-middle-row {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+  
+    .circle-btn {
+      width: 28px;
+      height: 28px;
+      font-size: 16px;
+    }
+  
+    .small-input {
+      width: 40px;
+      height: 28px;
+      font-size: 13px;
+    }
+  
+    .compact-action {
+      font-size: 12px;
+      padding: 4px 8px;
+    }
+  }
+  
